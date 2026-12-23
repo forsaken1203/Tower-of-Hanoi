@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tower of Hanoi: The 20-Minute Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <p class="eyebrow">Data Structures & Algorithms</p>
+    <h1>Tower of Hanoi</h1>
+    <p class="subtitle">The 20-Minute Challenge</p>
+  </header>
+
+  <main class="game-container">
+    <section class="challenge-bar" aria-label="Challenge settings">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="3">3 Disks</option>
+        <option value="4">4 Disks</option>
+        <option value="5">5 Disks</option>
+      </select>
+
+      <div class="timer-box">
+        <span class="timer-label">Time Remaining</span>
+        <strong id="timer">20:00</strong>
+      </div>
+
+      <button id="start-button" class="button button-primary">
+        Start Challenge
+      </button>
+    </section>
+
+    <section class="game-card" aria-label="Tower of Hanoi game">
+      <div class="game-stats">
+        <p>Moves: <strong id="move-count">0</strong></p>
+        <p>Minimum Moves: <strong id="minimum-moves">7</strong></p>
+      </div>
+
+      <div class="board" id="board">
+        <div class="peg-area" id="peg-a" data-peg="A">
+          <span class="peg-label">Peg A</span>
+          <div class="peg-rod"></div>
+          <div class="disk-stack"></div>
+        </div>
+
+        <div class="peg-area" id="peg-b" data-peg="B">
+          <span class="peg-label">Peg B</span>
+          <div class="peg-rod"></div>
+          <div class="disk-stack"></div>
+        </div>
+
+        <div class="peg-area" id="peg-c" data-peg="C">
+          <span class="peg-label">Peg C</span>
+          <div class="peg-rod"></div>
+          <div class="disk-stack"></div>
+        </div>
+      </div>
+
+      <p id="game-message" class="game-message" aria-live="polite">
+        Choose a difficulty and start the challenge.
+      </p>
+
+      <div class="game-controls">
+        <button id="hint-button" class="button">Hint</button>
+        <button id="undo-button" class="button">Undo</button>
+        <button id="restart-button" class="button">Restart Puzzle</button>
+        <button id="next-level-button" class="button hidden">
+  Next Level
+</button>
+      </div>
+    </section>
+<section class="learning-card">
+  <h2>Step-by-Step Learning Mode</h2>
+  <p id="learning-status">
+    Start the walkthrough to learn the recursive solution.
+  </p>
+
+  <div class="learning-controls">
+    <button id="learning-start" class="button">Start Learning Mode</button>
+    <button id="learning-previous" class="button" disabled>Previous</button>
+    <button id="learning-next" class="button" disabled>Next</button>
+    <button id="learning-autoplay" class="button" disabled>Autoplay</button>
+    <button id="learning-pause" class="button" disabled>Pause</button>
+    <button id="learning-exit" class="button" disabled>Exit Learning Mode</button>
+  </div>
+</section>
+
+    <section class="history-card">
+      <h2>Move History</h2>
+      <ol id="move-history">
+        <li>Your moves will appear here.</li>
+      </ol>
+    </section>
+  </main>
+<div id="timeout-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2>Time's up!</h2>
+    <p>The 20-minute challenge has ended.</p>
+    <p>Moves in the current puzzle: <strong id="summary-moves">0</strong></p>
+    <p>Puzzles completed: <strong id="summary-puzzles">0</strong></p>
+<p>Difficulties cleared: <strong id="summary-difficulties">None</strong></p>
+<p>Total valid moves: <strong id="summary-total-moves">0</strong></p>
+<p>Hints used: <strong id="summary-hints">0</strong></p>
+    <button id="close-summary-button" class="button button-primary">
+      Close Summary
+    </button>
+  </div>
+</div>
+</body>
+</html>

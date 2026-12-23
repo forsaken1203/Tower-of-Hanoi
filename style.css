@@ -1,0 +1,363 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.page-header {
+  padding: 32px 20px 24px;
+  text-align: center;
+  color: #ffffff;
+  background: #193b68;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 1.15rem;
+}
+
+.game-container {
+  width: min(100% - 32px, 1000px);
+  margin: 24px auto;
+}
+
+.challenge-bar,
+.game-card,
+.history-card {
+  padding: 20px;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px #1720330d;
+}
+
+.challenge-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.challenge-bar label {
+  font-weight: 700;
+}
+
+select,
+button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid #c7d1df;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.timer-box {
+  display: grid;
+  gap: 2px;
+  margin-left: auto;
+  text-align: center;
+}
+
+.timer-label {
+  color: #536174;
+  font-size: 0.8rem;
+}
+
+#timer {
+  color: #193b68;
+  font-size: 1.5rem;
+}
+
+.button {
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.button:hover {
+  background: #edf3fa;
+}
+
+.button-primary {
+  border-color: #193b68;
+  color: #ffffff;
+  background: #193b68;
+  font-weight: 700;
+}
+
+.button-primary:hover {
+  background: #24558f;
+}
+
+.game-card,
+.history-card {
+  margin-bottom: 20px;
+}
+
+.game-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.game-stats p {
+  margin: 0 0 12px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  min-height: 260px;
+  padding: 20px 10px 0;
+  border-bottom: 8px solid #8292a8;
+}
+
+.peg-area {
+  position: relative;
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.peg-label {
+  position: absolute;
+  top: 0;
+  color: #536174;
+  font-weight: 700;
+}
+
+.peg-rod {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 185px;
+  border-radius: 8px 8px 0 0;
+  background: #8292a8;
+}
+
+.disk-stack {
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+.disk {
+  height: 24px;
+  margin-top: 3px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+}
+
+.disk-1 {
+  width: 44%;
+  background: #16834b;
+}
+
+.disk-2 {
+  width: 54%;
+  background: #7545b8;
+}
+
+.disk-3 {
+  width: 64%;
+  background: #d64545;
+}
+
+.disk-4 {
+  width: 74%;
+  background: #c47a12;
+}
+
+.disk-5 {
+  width: 84%;
+  background: #1876a8;
+}
+
+.peg-area {
+  cursor: pointer;
+}
+
+.peg-area.selected .peg-label {
+  color: #193b68;
+  text-decoration: underline;
+}
+.game-message {
+  min-height: 24px;
+  color: #34445b;
+  text-align: center;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.history-card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .challenge-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .timer-box {
+    margin-left: 0;
+  }
+
+  .board {
+    gap: 4px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .game-stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+#timer.timer-warning {
+  color: #b54708;
+}
+
+#timer.timer-critical {
+  color: #c62828;
+  animation: timer-pulse 1s infinite alternate;
+}
+
+@keyframes timer-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(15 25 40 / 60%);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 440px);
+  padding: 28px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+  text-align: center;
+}
+.peg-area.hint-source,
+.peg-area.hint-target {
+  border-radius: 14px 14px 4px 4px;
+  outline: 3px solid;
+  outline-offset: -3px;
+  transition: background-color 0.2s ease, outline-color 0.2s ease;
+}
+
+.peg-area.hint-source {
+  background: #e7f7ec;
+  outline-color: #16834b;
+}
+
+.peg-area.hint-target {
+  background: #e7f2ff;
+  outline-color: #1876a8;
+}
+
+.peg-area.hint-source .peg-label,
+.peg-area.hint-target .peg-label {
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.peg-area.hint-source .peg-label {
+  color: #096b2e;
+  background: #d0f0d9;
+}
+
+.peg-area.hint-target .peg-label {
+  color: #075b85;
+  background: #d2eaff;
+}
+
+.peg-area.hint-source .peg-rod {
+  background: #16834b;
+}
+
+.peg-area.hint-target .peg-rod {
+  background: #1876a8;
+}
+
+.learning-card {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px #1720330d;
+}
+
+.learning-card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.learning-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.hidden {
+  display: none !important;
+}
